@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>彩笔 TV · 本地剪辑台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><nav>
+<button class="brand plain" id="home" title="返回比赛列表"><svg viewBox="0 0 44 40" width="42" height="40" aria-hidden="true"><path d="M14 3l7 7 8-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.4"/><rect x="2" y="9" width="40" height="28" rx="8" fill="currentColor"/><path d="m17 15 13 8-13 8z" fill="#152013"/></svg><strong>彩笔 <i>TV</i></strong></button>
+<span class="subtitle">CS2 剪辑台</span><span class="push"></span>
+<span class="online"><b></b>本地运行</span>
+<button class="plain" id="folder" data-icon="folder">成片目录</button>
+<button class="plain" id="quit" data-icon="power" title="关闭本地服务" aria-label="关闭本地服务"></button>
+</nav></header>
+<main>
+<section id="start">
+  <div id="hero" class="upload" data-kind="demo">
+    <div><h1>导入比赛录像</h1><p>将 CS2 的 .dem 文件或 5E 下载的 .zip 拖到这里</p>
+    <button class="primary big" data-icon="upload" data-file="demo">选择本地文件</button></div>
+  </div>
+  <div class="heading"><h2>最近的比赛</h2><button id="reload" class="plain" data-icon="refresh">刷新列表</button></div>
+  <div id="recent"></div>
+</section>
+<section id="edit" hidden>
+  <div class="summary"><button class="plain" id="back" data-icon="back">更换比赛</button><div class="divider"></div><strong id="mapTitle"></strong><small id="fileName"></small><span class="push"></span><button data-file="demo" data-icon="upload">导入 Demo</button></div>
+  <div class="layout">
+   <section class="roster panel">
+    <div class="rosterTitle"><h2>选择主角</h2><span id="source"></span></div>
+    <div id="players"></div>
+   </section>
+   <section class="preview panel">
+    <div class="previewTop"><h2>片头预览</h2><small id="active"></small><span class="push"></span><button id="expand" class="plain" data-icon="expand" title="查看大图" aria-label="查看大图"></button></div>
+    <div class="screen"><img id="cover" alt="本场战绩封面"><video hidden id="movie" controls playsinline></video></div>
+    <div class="materials">
+      <div class="inputrow" data-kind="board">
+       <button id="boardBtn" data-icon="board" data-file="board">导入 5E 计分板</button>
+       <span id="boardInfo">可粘贴全部回合截图</span>
+       <button id="correct" hidden class="plain link">核对数据</button>
+       <button id="reset" hidden class="plain" data-icon="close" title="恢复 Demo 战绩" aria-label="恢复 Demo 战绩"></button>
+      </div>
+      <div class="inputrow" data-kind="photo">
+       <button id="photoBtn" data-file="photo" data-icon="person">自定义头像</button>
+       <span id="photoInfo">选人后可用截图中的头像</span>
+       <button id="toggle" class="plain link" hidden></button>
+      </div>
+    </div>
+   </section>
+  </div>
+  <div class="timeline panel">
+    <div class="sound" data-kind="music">
+      <span data-icon="music">配乐</span><select id="track" aria-label="选择背景音乐"></select>
+      <button data-file="music" class="plain" data-icon="plus" aria-label="添加本地配乐" title="添加本地配乐"></button>
+      <button id="tune" class="plain" data-icon="sliders">节奏与音量</button><span class="push"></span><small id="length"></small>
+    </div>
+    <div id="advanced" hidden>
+      <label>速度 BPM<input id="bpm" type="number" min="80" max="195" value="126"></label>
+      <label>每段拍数<select id="beats"><option>8</option><option selected>10</option><option>12</option></select></label>
+      <label>起点（秒）<input id="offset" type="number" step="0.001" min="0" max="3600" value="0"></label>
+      <label>游戏音量 <output id="gain">34%</output><input id="volume" type="range" value="34" min="0" max="100"></label>
+    </div>
+    <div id="strip" hidden></div>
+  </div>
+  <footer><div id="explain"></div><span class="push"></span><label class="quality" id="redoBox" hidden><input type="checkbox" id="redo">重新录制</label><select id="height" class="res" aria-label="输出分辨率"><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option></select><button id="save" data-icon="image" disabled>导出战绩图</button><button id="render" data-icon="play" class="primary" disabled>生成视频</button></footer>
+  <div id="result" hidden><span></span><a id="download" download>另存到本机</a><button id="view" class="plain link">查看</button></div>
+</section>
+<section id="stopped" hidden><h1>本地服务已关闭</h1><p>下次可双击项目里的「启动网页版.cmd」。</p></section>
+</main>
+<dialog id="review"><form id="sheet"><div class="heading"><h2>核对 5E 战绩</h2><button type="button" class="plain" data-icon="close" aria-label="关闭" data-close></button></div><p id="issues"></p>
+<div class="scroll"><table><thead><tr><th>截图昵称</th><th>对应玩家</th><th>杀</th><th>助</th><th>死</th><th>爆头率</th><th>ADR</th><th>首杀</th><th>多杀</th><th>残局</th><th>RWS</th><th>Swing</th><th>Rating+</th></tr></thead><tbody id="cells"></tbody></table></div>
+<footer><span>爆头率填写 0 到 1 之间的小数</span><span class="push"></span><button type="button" data-close>取消</button><button type="submit" class="primary">应用到本场</button></footer></form></dialog>
+<dialog id="zoom"><button class="plain" data-icon="close" aria-label="关闭大图" data-close></button><img alt="高清战绩图"></dialog>
+<dialog id="ask"><h2></h2><p></p><footer><button data-close>取消</button><button id="confirm" class="primary">确认</button></footer></dialog>
+<div id="busy" hidden><div><span id="task"></span><progress max="100"></progress></div></div>
+<div id="drop" hidden>松开以导入文件</div><div id="notice" role="status" aria-live="polite" popover="manual"></div>
+<input id="demoFile" type="file" accept=".dem,.zip" hidden>
+<input id="boardFile" type="file" accept=".jpg,.png,.jpeg,.webp,.bmp" hidden>
+<input id="photoFile" type="file" accept=".jpg,.png,.jpeg,.webp,.bmp" hidden>
+<input id="musicFile" type="file" accept=".mp3,.wav,.flac,.m4a,.ogg,.opus,.aac" hidden>
+</body></html>
